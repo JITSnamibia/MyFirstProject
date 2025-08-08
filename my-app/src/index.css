@@ -1,0 +1,364 @@
+/* Global Styles */
+:root {
+  --primary-bg: #1e2124;
+  --secondary-bg: #282b30;
+  --tertiary-bg: #36393f;
+  --primary-text: #ffffff;
+  --secondary-text: #b9bbbe;
+  --primary-accent: #7289da;
+  --hover-accent: #677bc4;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Login Screen */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+.login-form {
+  background-color: var(--secondary-bg);
+  padding: 40px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.login-form h2 {
+  margin-bottom: 20px;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid var(--tertiary-bg);
+  border-radius: 4px;
+  background-color: var(--tertiary-bg);
+  color: var(--primary-text);
+}
+
+.login-form button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--primary-accent);
+  color: var(--primary-text);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.login-form button:hover {
+  background-color: var(--hover-accent);
+}
+
+/* Chat Layout */
+.chat-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.sidebar {
+  width: 240px;
+  background-color: var(--secondary-bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  margin-bottom: 20px;
+}
+
+.sidebar-header h3 {
+  margin: 0;
+}
+
+.channel-list, .user-list {
+  margin-bottom: 20px;
+}
+
+.channel-list h4, .user-list h4 {
+  color: var(--secondary-text);
+  margin-bottom: 10px;
+}
+
+.channel-list ul, .user-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.channel-list li, .user-list li {
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.call-button {
+  background-color: #43b581;
+  color: white;
+  border: none;
+  padding: 2px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.8em;
+}
+
+.call-button:hover {
+  background-color: #3aa072;
+}
+
+.channel-list li.active {
+  background-color: var(--tertiary-bg);
+}
+
+.main-chat {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--tertiary-bg);
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: var(--secondary-bg);
+  border-bottom: 1px solid var(--primary-bg);
+}
+
+.chat-header h3 {
+  margin: 0;
+  color: var(--primary-text);
+}
+
+.chat-header button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--primary-accent);
+  color: var(--primary-text);
+  cursor: pointer;
+}
+
+.chat-window {
+  flex-grow: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.message {
+  margin-bottom: 15px;
+}
+
+.message-user {
+  font-weight: bold;
+  color: var(--primary-accent);
+  margin-right: 10px;
+}
+
+.message-timestamp {
+  color: var(--secondary-text);
+  font-size: 0.8em;
+}
+
+.message-text {
+  margin: 5px 0 0 0;
+}
+
+.system-message .message-text {
+  font-style: italic;
+  color: var(--secondary-text);
+}
+
+.file-message .download-button {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 5px 10px;
+    background-color: var(--primary-accent);
+    color: var(--primary-text);
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.file-message .download-button:hover {
+    background-color: var(--hover-accent);
+}
+
+/* Reactions */
+.message {
+    position: relative;
+}
+
+.message:hover .add-reaction-button {
+    opacity: 1;
+}
+
+.add-reaction-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 1em;
+    padding: 2px 5px;
+}
+
+.emoji-picker-container {
+    position: absolute;
+    right: 20px;
+    bottom: 60px; /* Adjust as needed */
+    z-index: 10;
+}
+
+.reactions {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.reaction {
+    background-color: var(--secondary-bg);
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 0.8em;
+    cursor: pointer;
+    border: 1px solid var(--tertiary-bg);
+}
+
+.reaction:hover {
+    border-color: var(--primary-accent);
+}
+
+.message-input-form {
+  display: flex;
+  padding: 20px;
+  background-color: var(--secondary-bg);
+}
+
+.message-input-form input {
+  flex-grow: 1;
+  padding: 10px;
+  border: 1px solid var(--primary-bg);
+  border-radius: 4px;
+  background-color: var(--tertiary-bg);
+  color: var(--primary-text);
+  margin-right: 10px;
+}
+
+.message-input-form .file-button {
+  background: none;
+  border: none;
+  color: var(--secondary-text);
+  font-size: 1.5em;
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.message-input-form button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--primary-accent);
+  color: var(--primary-text);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.message-input-form button:hover {
+  background-color: var(--hover-accent);
+}
+
+/* Video Chat Styles */
+.video-chat-container {
+  padding: 10px;
+  background-color: var(--secondary-bg);
+  border-bottom: 1px solid var(--primary-bg);
+  text-align: center;
+}
+
+.video-feeds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.video-wrapper {
+  position: relative;
+  background-color: #000;
+  border-radius: 4px;
+}
+
+.video-wrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.video-wrapper p {
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  margin: 0;
+  padding: 2px 5px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+.local-video, .remote-video {
+  background-color: #000;
+  width: 240px;
+  height: 180px;
+  border-radius: 4px;
+}
+
+.video-controls button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--primary-accent);
+  color: var(--primary-text);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.video-controls button.end-call {
+  background-color: #f04747;
+}
+
+.video-controls button:hover {
+  background-color: var(--hover-accent);
+}
+
+.video-controls button.end-call:hover {
+  background-color: #d84040;
+}
